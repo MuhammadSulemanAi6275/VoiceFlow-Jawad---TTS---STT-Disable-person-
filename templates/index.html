@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceFlow - AI Speech Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-microphone-alt"></i>
+                <h1>VoiceFlow</h1>
+            </div>
+            <p class="subtitle">AI-Powered Speech Assistant | Text-to-Speech & Speech-to-Text</p>
+        </header>
+
+        <!-- Mode Selection Buttons -->
+        <div class="mode-buttons">
+            <button id="tts-mode-btn" class="mode-btn active">
+                <i class="fas fa-volume-up"></i>
+                Text to Speech
+            </button>
+            <button id="stt-mode-btn" class="mode-btn">
+                <i class="fas fa-microphone"></i>
+                Speech to Text
+            </button>
+        </div>
+
+        <div class="main-content">
+            <!-- Text to Speech Section -->
+            <div id="tts-section" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-volume-up"></i> Text to Speech</h2>
+                </div>
+                <div class="form-group">
+                    <label for="tts-text">Enter text to speak:</label>
+                    <textarea id="tts-text" placeholder="Type your text here..." rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="tts-language">Language:</label>
+                    <select id="tts-language">
+                        <option value="english">🇺🇸 English</option>
+                        <option value="russian">🇷🇺 Russian</option>
+                        <option value="uzbek">🇺🇿 Uzbek</option>
+                    </select>
+                </div>
+                <button id="speak-btn" class="action-btn">
+                    <i class="fas fa-play"></i> Speak
+                </button>
+                <div id="tts-status" class="status"></div>
+            </div>
+
+            <!-- Speech to Text Section -->
+            <div id="stt-section" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-microphone"></i> Speech to Text</h2>
+                </div>
+                <div class="form-group">
+                    <label for="stt-language">Language:</label>
+                    <select id="stt-language">
+                        <option value="english">🇺🇸 English</option>
+                        <option value="russian">🇷🇺 Russian</option>
+                        <option value="uzbek">🇺🇿 Uzbek</option>
+                    </select>
+                </div>
+                <div class="recording-controls">
+                    <button id="start-recording-btn" class="action-btn record-btn">
+                        <i class="fas fa-microphone"></i> Start Recording
+                    </button>
+                    <button id="stop-recording-btn" class="action-btn stop-btn" disabled>
+                        <i class="fas fa-stop"></i> Stop Recording
+                    </button>
+                </div>
+                <div id="recording-status" class="status"></div>
+                <div class="form-group">
+                    <label for="stt-result">Recognized Text:</label>
+                    <textarea id="stt-result" readonly rows="4" placeholder="Your speech will appear here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <div class="history-header">
+                <h3><i class="fas fa-history"></i> History</h3>
+                <button id="clear-history-btn" class="clear-btn">
+                    <i class="fas fa-trash"></i> Clear
+                </button>
+            </div>
+            <div class="history-tabs">
+                <button class="history-tab active" data-tab="tts-history">
+                    <i class="fas fa-volume-up"></i> TTS History
+                </button>
+                <button class="history-tab" data-tab="stt-history">
+                    <i class="fas fa-microphone"></i> STT History
+                </button>
+            </div>
+            <div id="tts-history" class="history-content active"></div>
+            <div id="stt-history" class="history-content"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Powered by <strong>ElevateXCrew</strong></p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
