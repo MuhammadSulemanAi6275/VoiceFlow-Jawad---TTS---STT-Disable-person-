@@ -5,7 +5,8 @@ import json
 import whisper
 import tempfile
 import os
-from translate import Translator
+# from translate import Translator
+from utils.text_translator import translate
 
 app = Flask(__name__)
 
@@ -18,14 +19,14 @@ print("Whisper model loaded successfully!")
 WHISPER_LANGUAGES = {
     'english': 'en',
     'russian': 'ru',
-    'uzbek': 'uz'  # Whisper supports Uzbek
+    'kazakh': 'kk'
 }
 
 # Translation mappings
 TRANSLATE_CODES = {
     'english': 'en',
     'russian': 'ru', 
-    'uzbek': 'uz'
+    'kazakh': 'kk'
 }
 
 @app.route('/')
@@ -46,17 +47,12 @@ def text_to_speech():
         # Translate text to selected language
         try:
             if language == 'russian':
-                translator = Translator(to_lang='ru', from_lang='en')
-                translated_text = translator.translate(text)
-            elif language == 'uzbek':
-                # Uzbek translation (fallback to Russian if Uzbek not available)
+                translated_text = translate(text, src="en", dest="ru")
+            elif language == 'kazakh':
                 try:
-                    translator = Translator(to_lang='uz', from_lang='en')
-                    translated_text = translator.translate(text)
+                    translated_text = translate(text, src="en", dest="kk")
                 except:
-                    # Fallback to Russian for Uzbek
-                    translator = Translator(to_lang='ru', from_lang='en')
-                    translated_text = translator.translate(text)
+                    translated_text = translate(text, src="en", dest="ru")
             else:
                 translated_text = text
         except:
